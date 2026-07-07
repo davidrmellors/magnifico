@@ -1,42 +1,60 @@
 body {
-    background-color: #0f1116;
-    color: #ffffff;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin: 20px;
+    font-family:
+        "NimbusSansBold", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  html, body {
+    background-color: var(--color-gray-900);
+  }
+  .dark\:text-white {
+    color: var(--color-white);
+  }
+  .dark\:prose-p\:text-gray-300
+  :where(p):not(:where([class~=not-prose],[class~=not-prose] *)) {
+    color: var(--color-gray-300);
+  }
+  .dark\:prose-a\:text-secondary-400
+  :where(a):not(:where([class~=not-prose],[class~=not-prose] *)) {
+    color: rgb(74, 222, 128); 
+  }
+}
+
+.prose-a\underline-offset-2
+:where(a):not(:where([class~=not-prose],[class~=not-prose] *)) {
+  text-underline-offset: 2px;
 }
 
 #hero {
     margin: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-evenly;
     align-items: center;
 }
 
-#links {
-    width: 400px;
-    text-align: left;
+.nimbus {
+  font-family: NimbusSansBold, sans-serif;
+  font-size: 19px;
+  position: relative;
+  top: -2px;
+}
+
+@media (min-width: 48rem) {
+  .nimbus {
+    font-size: 17px;
+  }
+}
+
+#heading {
     font-size: x-large;
-    color: white;
-    display: flex;
-    flex-direction: column;
-}
-
-#links a {
-    color: white;
-    text-decoration: none;
-    margin-top: 20px;
-    margin: 10px 0px;
-    border: white 1px solid;
-    border-radius: 5px;
-    padding: 10px;
-}
-
-#links a:hover {
-    background-color: #1f1f1f;
-    cursor: pointer;
 }
 
 #header {
     max-width: 1200px;
 }
+
+#link a {
+    color: green;
+}
+
